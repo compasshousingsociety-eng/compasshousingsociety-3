@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - Header & Footer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #FF933A;
+      --light: #FFFFFF;
+      --dark: #000000;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Proxima Nova";
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: var(--primary);
+      padding: 12px 40px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .navbar-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--dark);
+    }
+
+    .brand img {
+      width: 58px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0;
+      border: none;
+      opacity: 0.97;
+      background: transparent;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: nowrap;
+      /* keep all nav items on a single line on desktop */
+    }
+
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link-custom {
+      color: var(--light);
+      padding: 4px 0;
+      opacity: 0.9;
+      position: relative;
+      cursor: pointer;
+      display: inline-block;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .heading-text h4 {
+      color: var(--primary);
+    }
+
+    .nav-link-custom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 2px;
+      background-color: var(--light);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    .dropdown-toggle-custom::after {
+      content: " ▾";
+      position: static;
+      width: auto;
+      height: auto;
+      background: none;
+      margin-left: 4px;
+    }
+
+    .dropdown-menu-custom {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      background-color: var(--dark);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-width: 190px;
+      display: none;
+      padding: 6px 0;
+      z-index: 120;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .dropdown-menu-custom li a {
+      display: block;
+      padding: 8px 18px;
+      color: var(--light);
+      white-space: nowrap;
+      opacity: 0.9;
+      transition: background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .dropdown-menu-custom li a:hover {
+      background-color: rgba(255, 147, 58, 0.25);
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .nav-item.dropdown.open>.dropdown-menu-custom {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .btn-animated {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-animated:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      filter: brightness(0.96);
+    }
+
+    .btn-register {
+      background: var(--dark);
+      color: var(--light);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 300;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-inline: 10px;
+    }
+
+    .mode-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+      color: var(--light);
+      background: transparent;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--light);
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--light);
+
+      /* border-radius: 999px; */
+      padding: 4px 10px;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1200px) {
+      header {
+        padding-inline: 24px;
+      }
+    }
+
+
+
+    .site-footer {
+      background: var(--primary);
+      color: var(--light);
+      padding: 50px 0 18px;
+      font-size: 14px;
+      border-top: none;
+      margin-top: 60px;
+    }
+
+    .footer-brand-title {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--dark);
+    }
+
+    body.dark-mode .footer-brand-title span {
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+    body.dark-mode .footer-social:hover {
+      background-color: var(--primary);
+    }
+
+    body.dark-mode .nav-link-custom:hover {
+      color: var(--primary);
+    }
+
+    .footer-brand-title span.icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .footer-text {
+      color: var(--light);
+      margin-bottom: 10px;
+      max-width: 260px;
+    }
+
+    .footer-label {
+      font-weight: 700;
+    }
+
+    .footer-contact-line {
+      margin-bottom: 4px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-social:hover {
+      transform: translateY(-3px);
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    .footer-column-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      /* font-size: 16px; */
+      color: var(--dark);
+    }
+
+    .footer-links li {
+      margin-bottom: 4px;
+      color: var(--light);
+      transition: color 0.25s ease;
+    }
+
+    .footer-links li a {
+      color: inherit;
+    }
+
+    .footer-links li a:hover {
+      color: var(--dark);
+    }
+
+    .footer-causes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .footer-causes-grid img {
+      width: 100%;
+      height: 55px;
+      border-radius: 8px;
+      object-fit: cover;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .footer-causes-grid img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-bottom {
+      margin-top: 26px;
+      text-align: right;
+      color: var(--light);
+      font-size: 18px;
+    }
+
+    body.dark-mode {
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    body.dark-mode header {
+      background-color: var(--dark);
+    }
+
+    body.dark-mode .brand {
+      color: var(--light);
+    }
+
+    body.dark-mode .btn-register {
+      background-color: var(--primary);
+      color: var(--dark);
+    }
+
+    body.dark-mode .mode-toggle {
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    body.dark-mode .site-footer {
+      background-color: var(--dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    body.dark-mode .footer-column-title {
+      color: var(--light);
+    }
+
+    body.dark-mode .footer-text,
+    body.dark-mode .footer-links li,
+    body.dark-mode .footer-bottom,
+    body.dark-mode .footer-contact-line {
+      color: rgba(255, 255, 255, 0.87);
+    }
+
+
+    body.dark-mode .footer-links li a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 1200px) {
+      header {
+        padding-inline: 24px;
+      }
+    }
+
+
+    @media (max-width: 1030px) {
+      header {
+        padding: 10px 16px;
+      }
+
+      .navbar-custom {
+        gap: 10px;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -280px;
+        height: calc(100vh - 70px);
+        width: 260px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        background: var(--dark);
+        padding: 18px 18px 24px;
+        border-radius: 16px 0 0 16px;
+        box-shadow: -12px 0 30px rgba(0, 0, 0, 0.85);
+        z-index: 110;
+        gap: 12px;
+        transition: right 0.25s ease;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        overflow-y: auto;
+      }
+
+      .nav-menu.nav-open {
+        right: 0;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-link-custom {
+        width: 100%;
+        padding: 6px 0;
+      }
+
+      .dropdown-menu-custom {
+        position: static;
+        margin-top: 4px;
+        background: transparent;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0 0 4px 10px;
+        display: none;
+      }
+
+      .nav-item.dropdown.open>.dropdown-menu-custom {
+        display: block;
+      }
+
+      .dropdown-menu-custom li a {
+        padding: 4px 0;
+        font-size: 15px;
+        opacity: 0.85;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 30px;
+      }
+
+      .footer-bottom {
+        text-align: center;
+      }
+    }
+
+
+    @media (max-width: 576px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    main {
+      padding-top: 90px;
+      min-height: 60vh;
+    }
+
+
+    .section-gap-50 {
+      padding: 30px;
+    }
+
+    .blog-hero-section {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .blog-hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .blog-hero-text {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .blog-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background-color: var(--light);
+      margin-bottom: 14px;
+    }
+
+    .blog-hero-badge span {
+      color: var(--dark);
+    }
+
+    .blog-hero-title {
+      margin-bottom: 8px;
+
+    }
+
+    .blog-hero-subtitle {
+      margin-bottom: 14px;
+      color: var(--dark);
+      opacity: 0.9;
+    }
+
+    .blog-hero-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .hero-metric-card {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      padding: 10px 12px;
+      background-color: var(--light);
+    }
+
+    .hero-metric-label {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .hero-metric-value {
+      opacity: 0.85;
+    }
+
+    .blog-hero-highlight {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(0, 0, 0, 0.18);
+      background-color: var(--light);
+      margin-top: 18px;
+    }
+
+    .blog-hero-highlight ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .blog-hero-highlight li {
+      list-style: disc;
+      margin-bottom: 4px;
+    }
+
+    .blog-hero-side-card {
+      background-color: var(--dark);
+      color: var(--light);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      max-width: 380px;
+      margin-left: auto;
+      animation: fadeInUp 0.9s ease-out forwards;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .blog-hero-side-card h3 {
+      color: var(--light);
+      margin-bottom: 8px;
+    }
+
+    .blog-hero-side-card p {
+      color: var(--light);
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .hero-side-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
+      margin: 10px 0;
+    }
+
+    .blog-stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .blog-stat span:first-child {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .blog-stat span:last-child {
+      display: block;
+      opacity: 0.9;
+      color: var(--light);
+    }
+
+
+
+    .blog-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .blog-section-header h2 {
+      margin: 0;
+    }
+
+    .blog-section-header p {
+      margin: 0;
+      opacity: 0.9;
+      max-width: 420px;
+    }
+
+    .blog-featured-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: var(--light);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .blog-featured-image {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+    }
+
+    .blog-featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-featured-card:hover .blog-featured-image img {
+      transform: scale(1.08);
+    }
+
+    .featured-image-overlay-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: var(--light);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .blog-featured-content {
+      padding: 18px 18px 20px;
+    }
+
+    .blog-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .blog-tag-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background-color: var(--light);
+      color: var(--dark);
+      opacity: 0.95;
+    }
+
+    .blog-featured-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .blog-featured-meta-item span {
+      display: block;
+    }
+
+    .blog-featured-meta-item span:first-child {
+      font-weight: 700;
+    }
+
+    .blog-featured-meta-item span:last-child {
+      opacity: 0.85;
+    }
+
+    .blog-featured-summary {
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+
+    .blog-featured-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .blog-featured-link span:last-child {
+      margin-top: 1px;
+    }
+
+    /* --- Latest articles grid --- */
+    .blog-latest-section {
+      background-color: var(--light);
+    }
+
+    .blog-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .blog-filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background-color: var(--light);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .blog-filter-pill.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .blog-card {
+      border-radius: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: var(--light);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transform: translateY(0);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeInUp 0.7s ease-out forwards;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .blog-card-image {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .blog-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover .blog-card-image img {
+      transform: scale(1.08);
+    }
+
+    .blog-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    .blog-card-meta span {
+      display: block;
+    }
+
+    .blog-card-title {
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .blog-card-excerpt {
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .blog-card-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .blog-card-readmore {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 16px;
+      background-color: var(--primary);
+      color: var(--dark);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .blog-card-readmore:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+      filter: brightness(0.97);
+    }
+
+    .blog-read-time {
+      opacity: 0.9;
+    }
+
+
+
+    .market-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    .market-card {
+      border-radius: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 18px 18px 20px;
+      background-color: var(--light);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .market-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .market-list {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .market-list li {
+      list-style: disc;
+      margin-bottom: 4px;
+    }
+
+    .market-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .market-subcard {
+      border-radius: 14px;
+      border: 1px solid var(--primary);
+      padding: 10px 12px;
+      background-color: var(--light);
+    }
+
+    .market-subcard h4 {
+      margin-bottom: 4px;
+    }
+
+    .market-subcard p {
+      margin-bottom: 2px;
+      opacity: 0.95;
+    }
+
+    .blog-cta-section {
+      background-color: var(--dark);
+      color: var(--light);
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+
+    .blog-cta-inner {
+      position: relative;
+    }
+
+    .blog-cta-title {
+      color: var(--light);
+      margin-bottom: 8px;
+    }
+
+    .blog-cta-text {
+      color: var(--light);
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .blog-cta-list {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .blog-cta-list li {
+      list-style: disc;
+      margin-bottom: 4px;
+      color: var(--light);
+    }
+
+    .blog-cta-form-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .blog-cta-form-row input[type="email"] {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    .blog-cta-form-row input[type="email"]::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .blog-cta-button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 20px;
+      background-color: var(--primary);
+      color: var(--dark);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .blog-cta-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.96);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .blog-cta-note {
+      font-size: 16px;
+      margin-top: 8px;
+      color: var(--light);
+      opacity: 0.85;
+    }
+
+    .blog-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .blog-modal-backdrop.active {
+      display: flex;
+    }
+
+    .blog-modal {
+      max-width: 800px;
+      width: 100%;
+      background-color: var(--light);
+      color: var(--dark);
+      border-radius: 18px;
+      padding: 20px 22px 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+    }
+
+    .blog-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .blog-modal-title {
+      margin: 0;
+    }
+
+    .blog-modal-close {
+      border: none;
+      background: transparent;
+      color: currentColor;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .blog-modal-meta {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .blog-modal-body {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    body.dark-mode .blog-modal {
+      background-color: var(--dark);
+      color: var(--light);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    body.dark-mode .blog-featured-section {
+      /* background-color: var(--dark); */
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-page {
+      /* background-color: var(--dark); */
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-hero-section {
+      /* background-color: var(--dark); */
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-market-section {
+      /* background-color: var(--dark); */
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-latest-section {
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-hero-section {
+      border-bottom-color: rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark-mode .blog-hero-badge {
+      background-color: var(--dark);
+      border-color: var(--primary);
+    }
+
+    body.dark-mode .blog-hero-badge span,
+    body.dark-mode .blog-hero-title,
+    body.dark-mode .blog-hero-subtitle {
+      color: var(--light);
+    }
+
+    body.dark-mode .hero-metric-card {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    body.dark-mode .hero-metric-label {
+      color: var(--light);
+    }
+
+    body.dark-mode .hero-metric-value {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    body.dark-mode .blog-hero-highlight {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    body.dark-mode .blog-hero-highlight h4,
+    body.dark-mode .blog-hero-highlight li {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    body.dark-mode .blog-hero-section::before,
+    body.dark-mode .blog-cta-section::before {
+      opacity: 0.14;
+    }
+
+    body.dark-mode .blog-section-header p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    body.dark-mode .blog-featured-card,
+    body.dark-mode .blog-card,
+    body.dark-mode .market-card,
+    body.dark-mode .market-subcard {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.9);
+    }
+
+    body.dark-mode .blog-featured-summary,
+    body.dark-mode .blog-featured-meta-item span:last-child,
+    body.dark-mode .blog-card-excerpt,
+    body.dark-mode .blog-card-meta,
+    body.dark-mode .market-list li,
+    body.dark-mode .market-subcard p,
+    body.dark-mode .market-card p {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    body.dark-mode .blog-tag-pill {
+      background-color: var(--dark);
+      border-color: var(--primary);
+      color: var(--light);
+    }
+
+    body.dark-mode .blog-featured-link {
+      color: var(--primary);
+    }
+
+    body.dark-mode .blog-filter-pill {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    body.dark-mode .blog-filter-pill.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--dark);
+    }
+
+    body.dark-mode .blog-card-readmore {
+      background-color: var(--primary);
+      color: var(--dark);
+    }
+
+    body.dark-mode .blog-read-time {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    body.dark-mode .blog-cta-section {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    @media (max-width: 992px) {
+      .blog-hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .blog-hero-side-card {
+        max-width: 100%;
+        margin-left: 0;
+      }
+
+      .blog-featured-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .market-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .blog-hero-section::before {
+        right: -60px;
+        top: 40px;
+        width: 300px;
+        height: 300px;
+      }
+
+      .blog-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .blog-hero-meta-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .market-subgrid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .blog-featured-image {
+        min-height: 200px;
+      }
+
+      .blog-card-image {
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-overlay"></div>
+
+  <header>
+    <nav class="navbar-custom">
+      <div class="brand">
+        <img src="images/colored-logo[1].png" alt="Compass Housing Society Logo">
+        <span>Luxury<br>Real Estate</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Home</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="index.html">Main Homepage</a></li>
+            <li><a href="Home2.html">Luxury Homes</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Services List</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="services.html">Services Page</a></li>
+            <li><a href="servicedetails.html">Services Details Page</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Blog Design</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="Blog.html">Blog Page</a></li>
+            <li><a href="blogdetails.html">Blog Details Page</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="aboutus.html" class="nav-link-custom">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="contactus.html" class="nav-link-custom">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="maintanancepage.html" class="nav-link-custom">Page</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="mode-toggle" type="button" aria-label="Toggle dark / light mode">
+          <span class="mode-icon">🌙</span>
+        </button>
+        <a href="register.html">
+          <button class="btn-register btn-animated" type="button">Register</button>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-page blog-hero-section section-gap-50">
+      <div class="container">
+        <div class="blog-hero-inner">
+          <div class="blog-hero-text">
+            <div class="blog-hero-badge">
+              <span>Compass Housing Insights</span>
+            </div>
+            <h1 class="blog-hero-title" style=" color: var(--primary);">Stories Behind High-Value Communities</h1>
+            <p class="blog-hero-subtitle">
+              Explore market insights, project walkthroughs and buyer journeys from Compass Housing Society
+              developments across premium micro-markets.
+            </p>
+
+            <div class="blog-hero-meta-row">
+              <div class="hero-metric-card">
+                <div class="hero-metric-label">Editorial Focus</div>
+                <div class="hero-metric-value">Luxury living · Gated communities</div>
+              </div>
+              <div class="hero-metric-card">
+                <div class="hero-metric-label">Update Frequency</div>
+                <div class="hero-metric-value">Fresh articles every week</div>
+              </div>
+              <div class="hero-metric-card">
+                <div class="hero-metric-label">Format</div>
+                <div class="hero-metric-value">Guides · Walkthroughs · Checklists</div>
+              </div>
+            </div>
+
+            <div class="blog-hero-highlight">
+              <h4>In this edition</h4>
+              <ul>
+                <li>How integrated clubhouses reshape premium housing demand.</li>
+                <li>Layouts that balance privacy, ventilation and natural light.</li>
+                <li>Why buyers prefer communities with organised township planning.</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="blog-hero-side-card">
+            <h3>Compass Editorial Note</h3>
+            <p>
+              Every article is curated with inputs from architects, planners and our on-ground sales
+              and customer relations teams to reflect real buyer expectations.
+            </p>
+            <div class="hero-side-divider"></div>
+            <div class="blog-stat-row">
+              <div class="blog-stat">
+                <span>250+</span>
+                <span>Premium units handed over</span>
+              </div>
+              <div class="blog-stat">
+                <span>18+</span>
+                <span>Active gated projects</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-featured-section section-gap-50">
+      <div class="container">
+        <div class="blog-section-header">
+          <h2>Featured Story: Inside a Flagship Community</h2>
+          <p>
+            A closer look at how Compass Housing combines master planning, amenity zones and open spaces
+            to create communities that stay relevant for decades.
+          </p>
+        </div>
+
+        <article class="blog-featured-card">
+          <div class="blog-featured-image">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+              alt="Premium gated community at sunset">
+            <div class="featured-image-overlay-tag">Compass Heights · 7 towers · 12 acres</div>
+          </div>
+          <div class="blog-featured-content">
+            <div class="blog-tag-row">
+              <span class="blog-tag-pill">Gated Community Design</span>
+              <span class="blog-tag-pill">Amenity Planning</span>
+              <span class="blog-tag-pill">Buyer Experience</span>
+            </div>
+            <h3>How Clubhouse-Centric Masterplans Drive Buyer Interest</h3>
+            <p class="blog-featured-summary">
+              Modern homebuyers evaluate more than just carpet area. This feature explores how clubhouse
+              placement, circulation paths and amenity zoning inside a Compass Housing project influence
+              daily life, footfall patterns and long-term resale potential.
+            </p>
+
+            <div class="blog-featured-meta">
+              <div class="blog-featured-meta-item">
+                <span>Project Lens</span>
+                <span>Compass Heights · 7 towers · 12 acres</span>
+              </div>
+              <div class="blog-featured-meta-item">
+                <span>Key Takeaway</span>
+                <span>Well-planned recreation cores can lift project value perception by 10–15%.</span>
+              </div>
+            </div>
+
+            <a href="blogdetails.html" class="blog-featured-link">
+              <span>Read project walkthrough</span>
+              <span>➜</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="blog-latest-section section-gap-50">
+      <div class="container">
+        <div class="blog-section-header">
+          <h2>Latest from the Compass Journal</h2>
+        </div>
+
+        <div class="blog-filter-row">
+          <button type="button" class="blog-filter-pill active" data-filter="all">All Topics</button>
+          <button type="button" class="blog-filter-pill" data-filter="layout">Layout Planning</button>
+          <button type="button" class="blog-filter-pill" data-filter="amenities">Amenities</button>
+          <button type="button" class="blog-filter-pill" data-filter="investment">Investment Angle</button>
+          <button type="button" class="blog-filter-pill" data-filter="community">Community Living</button>
+        </div>
+
+        <div class="row g-4" id="blogCardsGrid">
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-market-section section-gap-50">
+      <div class="container">
+        <div class="blog-section-header">
+          <h2>Compass Market Snapshot</h2>
+        </div>
+
+        <div class="market-layout">
+          <article class="market-card">
+            <h3>What Buyers Ask During the First Site Visit</h3>
+            <p>
+              Beyond price and carpet area, we see most prospects focus on three core buckets before
+              shortlisting a Compass Housing project for serious consideration.
+            </p>
+            <ul class="market-list">
+              <li>How close are amenities to my tower and my specific unit stack?</li>
+              <li>What is the actual usable feel of balconies, utility and wardrobe niches?</li>
+              <li>How are vehicular movements separated from play and walking zones?</li>
+            </ul>
+            <p style="margin-top:8px;">
+              Our blog series is designed to help you prepare for these questions even before you
+              schedule a site visit, so you can evaluate projects with clarity.
+            </p>
+            <p style="margin-top:8px;">
+              Each article breaks down complex real estate decisions into simple, practical insights that buyers can
+              easily apply.
+            </p>
+
+            <p style="margin-top:8px;">
+              From location analysis to long-term value checks, our content empowers you to make confident, informed
+              choices.
+            </p>
+
+          </article>
+
+          <div class="market-card">
+            <h3>Signals from Recent Launches</h3>
+            <div class="market-subgrid">
+              <div class="market-subcard">
+                <h4>Parking &amp; Access</h4>
+                <p>
+                  Basement ramps, drop-off points and visitor parking influence the first impression
+                  for both residents and guests.
+                </p>
+              </div>
+              <div class="market-subcard">
+                <h4>Tower Lobby Design</h4>
+                <p>
+                  Double-height lobbies and clear wayfinding boards add a premium feel without
+                  significantly increasing maintenance costs.
+                </p>
+              </div>
+              <div class="market-subcard">
+                <h4>Retail Edge</h4>
+                <p>
+                  Low-rise retail with controlled access along the project edge is increasingly
+                  preferred over internal kiosks.
+                </p>
+              </div>
+              <div class="market-subcard">
+                <h4>Phase-Wise Delivery</h4>
+                <p>
+                  Buyers favour masterplans where each phase functions independently but still
+                  fits into the long-term township vision.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+  </main>
+
+  <div class="blog-modal-backdrop" id="blogModalBackdrop" aria-hidden="true">
+    <div class="blog-modal">
+      <div class="blog-modal-header">
+        <h3 class="blog-modal-title" id="blogModalTitle">Article title</h3>
+        <button class="blog-modal-close" type="button" id="blogModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="blog-modal-meta" id="blogModalMeta"></div>
+      <div class="blog-modal-body" id="blogModalBody">
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="row footer-grid g-4">
+          <div class="col-md-4">
+            <div class="footer-brand-title">
+              <span class="icon">🏠</span>
+              <h4 class="footer-column-title">Compass Housing</h4>
+            </div>
+            <p class="footer-text">
+              Compass Housing Society creates master-planned communities that bring together architecture,
+              amenities and open spaces to deliver lasting value for home buyers and investors.
+            </p>
+            <p class="footer-contact-line">
+              <span class="footer-label">Phone:</span> +91-98765-43210
+            </p>
+            <p class="footer-contact-line">
+              <span class="footer-label">Address:</span> Compass Square, Financial District<br>
+              Your City, Country 500001
+            </p>
+
+            <div class="footer-socials">
+              <span class="footer-social">f</span>
+              <span class="footer-social">x</span>
+              <span class="footer-social">in</span>
+            </div>
+          </div>
+
+          <div class="col-md-2 col-sm-6">
+            <h4 class="footer-column-title">Company</h4>
+            <ul class="footer-links">
+              <li><a href="#">About Compass</a></li>
+              <li><a href="#">Leadership Team</a></li>
+              <li><a href="#">Quality Standards</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-2 col-sm-6">
+            <h4 class="footer-column-title">Buyer Desk</h4>
+            <ul class="footer-links">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Home Loan Partners</a></li>
+              <li><a href="#">Site Visit Booking</a></li>
+              <li><a href="#">Legal &amp; RERA</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h4 class="footer-column-title">Project Snapshots</h4>
+            <div class="footer-causes-grid">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNG5nNLSmMON82KTP72Ri6WREo9apamINs9JE9M4cERa_V_UdDfu2ZOubVQVVLbPFxLEM&usqp=CAU"
+                alt="Project 1">
+              <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=400&q=80"
+                alt="Project 2">
+              <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=400&q=80"
+                alt="Project 3">
+              <img
+                src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                alt="Project 4">
+              <img
+                src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                alt="Project 5">
+              <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=400&q=80"
+                alt="Project 6">
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © Copyright Compass Housing Society 2024. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const body = document.body;
+      const modeToggle = document.querySelector(".mode-toggle");
+      const modeIcon = document.querySelector(".mode-icon");
+      const storedTheme = localStorage.getItem("compass-theme");
+
+      if (storedTheme === "dark") {
+        body.classList.add("dark-mode");
+        if (modeIcon) modeIcon.textContent = "☀️";
+      } else {
+        if (modeIcon) modeIcon.textContent = "🌙";
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          const isDark = body.classList.toggle("dark-mode");
+          if (modeIcon) modeIcon.textContent = isDark ? "☀️" : "🌙";
+          localStorage.setItem("compass-theme", isDark ? "dark" : "light");
+        });
+      }
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navMenu = document.querySelector(".nav-menu");
+      const overlay = document.querySelector(".nav-overlay");
+
+      function closeMenu() {
+        if (navMenu) navMenu.classList.remove("nav-open");
+        if (overlay) overlay.classList.remove("active");
+      }
+
+      if (menuToggle && navMenu && overlay) {
+        menuToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("nav-open");
+          overlay.classList.toggle("active");
+        });
+
+        overlay.addEventListener("click", closeMenu);
+      }
+
+      const dropdownTriggers = document.querySelectorAll(".nav-item.dropdown > .nav-link-custom");
+
+      dropdownTriggers.forEach(function (trigger) {
+        trigger.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          this.parentElement.classList.toggle("open");
+        });
+      });
+
+      const normalLinks = document.querySelectorAll(".nav-item:not(.dropdown) .nav-link-custom, .nav-item:not(.dropdown) a");
+
+      normalLinks.forEach(l => {
+        l.addEventListener("click", function () {
+          if (window.innerWidth <= 1030) {
+            closeMenu();
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1030) {
+          closeMenu();
+        }
+      });
+
+
+      const blogCardsGrid = document.getElementById("blogCardsGrid");
+      const filterButtons = document.querySelectorAll(".blog-filter-pill");
+
+      const blogPosts = [
+        {
+          id: 1,
+          category: "layout",
+          tag: "Layout Planning",
+          readTime: "6 min read",
+          title: "Tower Orientation & Cross Ventilation in High-Rise Blocks",
+          excerpt: "How tower positioning, corridor width and unit stacking patterns impact natural light, privacy and usable balcony experience in a high-rise community.",
+          author: "Compass Design Studio",
+          image: "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=800&q=80",
+          detail: "In high-rise communities, the way towers are oriented on the site decides how much daylight and fresh air each home receives. When cores are placed thoughtfully and the unit stack is planned to avoid direct window-to-window views, residents enjoy privacy without sacrificing ventilation. This article walks through sample floor plates from Compass projects, explaining why small shifts in tower rotation and corridor width result in a big difference in comfort for end users."
+        },
+        {
+          id: 2,
+          category: "layout",
+          tag: "Layout Planning",
+          readTime: "5 min read",
+          title: "Reading a Floor Plan Beyond Just Square Footage",
+          excerpt: "Understand wall offsets, column placements and wardrobe niches so every room feels usable, not just larger on paper.",
+          author: "Compass Technical Team",
+          image: "https://images.unsplash.com/photo-1508606572321-901ea443707f?auto=format&fit=crop&w=800&q=80",
+          detail: "Carpet area is just the starting point. A well-designed 1,200 sq.ft. layout can feel more efficient than a poorly planned 1,350 sq.ft. plan. We explain how to read internal wall positions, column drops, wardrobe niches and door swings so you can quickly see whether furniture will fit comfortably. You will also learn simple checks for circulation space and natural light in living, dining and bedroom areas."
+        },
+        {
+          id: 3,
+          category: "layout",
+          tag: "Layout Planning",
+          readTime: "7 min read",
+          title: "Corner Units vs. Center Units: What Really Changes",
+          excerpt: "A practical comparison of light, views and privacy trade-offs across different unit positions in the same tower core.",
+          author: "Compass Design Studio",
+          image: "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80",
+          detail: "Corner units often appear more premium because of additional windows and dual aspect views. However, they can also experience higher heat gain or more exposure to external noise if not oriented correctly. Center units may enjoy better acoustic comfort and shading. This article compares real examples from Compass towers to help you decide which unit position matches your priorities for light, views and privacy."
+        },
+
+        // Amenities
+        {
+          id: 4,
+          category: "amenities",
+          tag: "Amenities",
+          readTime: "4 min read",
+          title: "Designing Clubhouses for Everyday Use, Not Just Weekends",
+          excerpt: "Why libraries, co-work pods and indoor play areas matter as much as gyms and pools for active families and hybrid professionals.",
+          author: "Lifestyle Team",
+          image: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80",
+          detail: "A clubhouse that is alive on weekday evenings is a clear sign of a well-designed community. Beyond iconic pools and gyms, residents increasingly look for quiet work pods, reading corners, hobby rooms and safe indoor play zones. We share examples of program mixes that work well for different age groups and explain how Compass clubhouses balance active and calm zones within the same footprint."
+        },
+        {
+          id: 5,
+          category: "amenities",
+          tag: "Amenities",
+          readTime: "5 min read",
+          title: "Pool Decks, Toddler Zones and Safety by Design",
+          excerpt: "How edge treatments, guardrails and visual supervision lines make amenity decks safer without feeling restrictive.",
+          author: "Compass Safety Desk",
+          image: "https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=800&q=80",
+          detail: "Families want their children to enjoy outdoor decks freely, but with clear safety buffers. Good design uses level changes, soft edges, handrails and landscape to guide movement without heavy-handed barriers. In this piece, we cover how Compass amenity decks are detailed to ensure parents always have clear lines of sight to pools and toddler zones, while still feeling relaxed and premium."
+        },
+        {
+          id: 6,
+          category: "amenities",
+          tag: "Amenities",
+          readTime: "6 min read",
+          title: "Indoor Sports Halls vs. Outdoor Courts",
+          excerpt: "Balancing all-weather usage, noise control and maintenance while planning for badminton, squash and multi-sport courts.",
+          author: "Amenity Planning Cell",
+          image: "https://images.unsplash.com/photo-1508606572321-901ea443707f?auto=format&fit=crop&w=800&q=80",
+          detail: "Indoor sports halls extend play hours across seasons, but they demand acoustic planning and clear height coordination. Outdoor courts add visual energy to the podium and invite casual use. We discuss how Compass projects decide the right mix based on site size, resident profile and long-term maintenance expectations, with examples of successful combinations from recent masterplans."
+        },
+
+        // Investment Angle
+        {
+          id: 7,
+          category: "investment",
+          tag: "Investment Angle",
+          readTime: "5 min read",
+          title: "How Amenity Density Influences Long-Term Resale Value",
+          excerpt: "Looking at real transactions from master-planned communities where clubhouses, parks and retail edges are thoughtfully placed.",
+          author: "Compass Research Desk",
+          image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+          detail: "Projects with a balanced amenity mix tend to hold value better over time than those with either very few or excessively many facilities. Buyers look for usable, everyday amenities rather than just visual features. Drawing from data in select Compass communities, this article explains how amenity density and placement show up in resale conversations and rental premiums."
+        },
+        {
+          id: 8,
+          category: "investment",
+          tag: "Investment Angle",
+          readTime: "7 min read",
+          title: "Evaluating Pre-Launch Offers in Township Projects",
+          excerpt: "Key signals that separate speculative launches from well-sequenced, phase-wise developments with clear infrastructure timelines.",
+          author: "Investor Relations",
+          image: "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80",
+          detail: "Pre-launch offers can be attractive, but only when backed by clear development phasing, infrastructure commitments and approvals. We outline a simple checklist: from understanding project phasing and amenity delivery schedules, to verifying access roads and civic infrastructure plans. When applied, this checklist helps investors filter serious, well-planned launches from purely price-led promotions."
+        },
+        {
+          id: 9,
+          category: "investment",
+          tag: "Investment Angle",
+          readTime: "6 min read",
+          title: "Rental Demand Around Integrated Communities",
+          excerpt: "Why integrated communities with retail, schooling and transit access often see more stable rental demand across market cycles.",
+          author: "Compass Market Analytics",
+          image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+          detail: "Tenants prefer locations where daily needs are within short walking or driving distance. Integrated projects with on-site retail, nearby schools and good transit access usually enjoy lower vacancy and more predictable rental demand. This article maps rental behaviour observed across Compass catchments and explains what investors should look for while shortlisting projects."
+        },
+
+        {
+          id: 10,
+          category: "community",
+          tag: "Community Living",
+          readTime: "5 min read",
+          title: "How Landscape Loops Encourage Everyday Walking & Play",
+          excerpt: "A look at how connected walkways, pocket parks and seating nodes turn passive lawns into active, social spaces.",
+          author: "Urban Design Team",
+          image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80",
+          detail: "Continuous walking loops and well-placed seating transform isolated lawns into active spaces that residents use daily. We explain how loop length, shade, lighting and pause points have been calibrated in Compass communities to support evening walks, stroller circuits and casual conversations across age groups."
+        },
+        {
+          id: 11,
+          category: "community",
+          tag: "Community Living",
+          readTime: "4 min read",
+          title: "Pet-Friendly Corners Inside Gated Communities",
+          excerpt: "Simple design ideas that make shared spaces comfortable for both pet parents and non-pet residents.",
+          author: "Compass Community Desk",
+          image: "https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?auto=format&fit=crop&w=800&q=80",
+          detail: "From dedicated pet corners with washable finishes to clear signage and hose points, small design decisions can keep shared spaces pleasant for everyone. This article lists practical features that Compass communities use to manage pet movement, hygiene and interactions in a friendly, respectful way."
+        },
+        {
+          id: 12,
+          category: "community",
+          tag: "Community Living",
+          readTime: "6 min read",
+          title: "Festival Plazas, Seating Steps and Social Energy",
+          excerpt: "Why mid-scale open plazas, steps and platforms keep communities vibrant without creating noise for adjacent towers.",
+          author: "Place-Making Studio",
+          image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
+          detail: "Well-sized plaza spaces can host festivals, flea markets and performances without overwhelming the community. We share how Compass projects place such spaces away from sensitive tower faces, use landscape buffers and integrate seating steps so everyday use feels comfortable while still supporting peak-event crowds."
+        }
+      ];
+
+      function buildCardHTML(post) {
+        return `
+          <div class="col-lg-4 col-md-6">
+            <article class="blog-card">
+              <div class="blog-card-image">
+                <img src="${post.image}" alt="${post.title}">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span>${post.tag}</span>
+                  <span>${post.readTime}</span>
+                </div>
+                <h4 class="blog-card-title" title="${post.title}">${post.title}</h4>
+                <p class="blog-card-excerpt">
+                  ${post.excerpt}
+                </p>
+                <div class="blog-card-footer">
+                  <button type="button" class="blog-card-readmore" data-post-id="${post.id}">
+                    Read More
+                  </button>
+                  <span class="blog-read-time">${post.author}</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderPosts(filter) {
+        if (!blogCardsGrid) return;
+        let filtered = blogPosts;
+
+        if (filter && filter !== "all") {
+          filtered = blogPosts.filter(post => post.category === filter);
+        }
+
+        const itemsToShow = filtered.slice(0, 3);
+        blogCardsGrid.innerHTML = itemsToShow.map(buildCardHTML).join("");
+      }
+
+      renderPosts("all");
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", function () {
+          const selectedFilter = this.getAttribute("data-filter");
+
+          filterButtons.forEach(b => b.classList.remove("active"));
+          this.classList.add("active");
+
+          renderPosts(selectedFilter);
+        });
+      });
+
+
+      const modalBackdrop = document.getElementById("blogModalBackdrop");
+      const modalTitle = document.getElementById("blogModalTitle");
+      const modalMeta = document.getElementById("blogModalMeta");
+      const modalBody = document.getElementById("blogModalBody");
+      const modalClose = document.getElementById("blogModalClose");
+
+      function openModal(postId) {
+        const post = blogPosts.find(p => String(p.id) === String(postId));
+        if (!post || !modalBackdrop) return;
+
+        modalTitle.textContent = post.title;
+        modalMeta.textContent = post.tag + " · " + post.readTime + " · " + post.author;
+        modalBody.innerHTML = `<p>${post.detail}</p>`;
+
+        modalBackdrop.classList.add("active");
+      }
+
+      function closeModal() {
+        if (modalBackdrop) {
+          modalBackdrop.classList.remove("active");
+        }
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener("click", closeModal);
+      }
+
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", function (e) {
+          if (e.target === modalBackdrop) {
+            closeModal();
+          }
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        const readMoreBtn = e.target.closest(".blog-card-readmore");
+        if (readMoreBtn) {
+          const postId = readMoreBtn.getAttribute("data-post-id");
+          openModal(postId);
+        }
+      });
+
+
+      const newsletterInput = document.getElementById("newsletterEmail");
+      const newsletterButton = document.getElementById("newsletterButton");
+      const newsletterNote = document.getElementById("newsletterNote");
+
+      if (newsletterButton && newsletterInput) {
+        newsletterButton.addEventListener("click", function () {
+          const value = newsletterInput.value.trim();
+
+          if (value) {
+            if (newsletterNote) {
+              newsletterNote.textContent = "Thank you! Your email has been captured for Compass Housing updates.";
+            }
+            newsletterInput.value = "";
+          } else {
+            if (newsletterNote) {
+              newsletterNote.textContent = "Please enter a valid email address to receive Compass Housing updates.";
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

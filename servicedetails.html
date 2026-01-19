@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Compass Housing - Service Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #FF933A;
+      --light: #FFFFFF;
+      --dark: #000000;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Proxima Nova";
+      background-color: var(--light);
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: var(--primary);
+      padding: 12px 40px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .navbar-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--dark);
+    }
+
+    .brand img {
+      width: 58px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 0;
+      border: none;
+      opacity: 0.97;
+      background: transparent;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: nowrap;
+      /* keep all items on a single line on desktop */
+    }
+
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link-custom {
+      color: var(--light);
+      padding: 4px 0;
+      opacity: 0.9;
+      position: relative;
+      cursor: pointer;
+      display: inline-block;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .heading-text h4 {
+      color: var(--primary);
+    }
+
+    .nav-link-custom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 2px;
+      background-color: var(--light);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    .dropdown-toggle-custom::after {
+      content: " ▾";
+      position: static;
+      width: auto;
+      height: auto;
+      background: none;
+      margin-left: 4px;
+    }
+
+
+
+
+    .dropdown-menu-custom {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      background-color: var(--dark);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-width: 190px;
+      display: none;
+      padding: 6px 0;
+      z-index: 120;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .dropdown-menu-custom li a {
+      display: block;
+      padding: 8px 18px;
+      color: var(--light);
+      white-space: nowrap;
+      opacity: 0.9;
+      transition: background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .dropdown-menu-custom li a:hover {
+      background-color: rgba(255, 147, 58, 0.25);
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .nav-item.dropdown.open>.dropdown-menu-custom {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .btn-animated {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-animated:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      filter: brightness(0.96);
+    }
+
+    .btn-register {
+      background: var(--dark);
+      color: var(--light);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 300;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-inline: 10px;
+    }
+
+    .mode-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+      color: var(--light);
+      background: transparent;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--light);
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--light);
+
+      /* border-radius: 999px; */
+      padding: 4px 10px;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1200px) {
+      header {
+        padding-inline: 24px;
+      }
+    }
+
+
+    .site-footer {
+      background: var(--primary);
+      color: var(--light);
+      padding: 50px 0 18px;
+      font-size: 16px;
+      border-top: none;
+      /* margin-top: 60px; */
+    }
+
+    .footer-brand-title {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--dark);
+      font-family: "Proxima Nova";
+    }
+
+    .footer-brand-title span.icon {
+      font-size: 20px;
+    }
+
+    .footer-brand-title span.icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .footer-text {
+      color: var(--light);
+      margin-bottom: 10px;
+      max-width: 260px;
+      font-size: 18px;
+    }
+
+    .footer-label {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--light);
+    }
+
+    .footer-contact-line {
+      margin-bottom: 4px;
+      font-size: 16px;
+      color: var(--light);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      font-size: 16px;
+      color: var(--light);
+    }
+
+    .footer-social:hover {
+      transform: translateY(-3px);
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    .footer-column-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      /* font-size: 16px; */
+      color: var(--dark);
+    }
+
+    .footer-links li {
+      margin-bottom: 4px;
+      color: var(--light);
+      transition: color 0.25s ease;
+      font-size: 16px;
+    }
+
+    .footer-links li a {
+      color: inherit;
+    }
+
+    .footer-links li a:hover {
+      color: var(--dark);
+    }
+
+    .footer-causes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .footer-causes-grid img {
+      width: 100%;
+      height: 55px;
+      border-radius: 8px;
+      object-fit: cover;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .footer-causes-grid img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-bottom {
+      margin-top: 26px;
+      text-align: right;
+      color: var(--light);
+      font-size: 18px;
+    }
+
+    body.dark-mode {
+      background-color: var(--dark);
+      color: var(--light);
+    }
+
+    body.dark-mode header,
+    body.dark-mode .site-footer {
+      background-color: var(--dark);
+    }
+
+    body.dark-mode .brand {
+      color: var(--light);
+    }
+
+    body.dark-mode .footer-column-title {
+      color: var(--light);
+    }
+
+
+    body.dark-mode .footer-text,
+    body.dark-mode .footer-links li,
+    body.dark-mode .footer-bottom {
+      color: var(--light);
+    }
+
+    body.dark-mode .btn-register {
+      background-color: var(--primary);
+      color: var(--dark);
+    }
+
+    body.dark-mode .mode-toggle {
+      border-color: var(--light);
+    }
+
+    body.dark-mode .nav-link-custom:hover {
+      color: var(--primary);
+    }
+
+    body.dark-mode .footer-social:hover {
+      background-color: var(--primary);
+    }
+
+    body.dark-mode .footer-links li a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 1200px) {
+      header {
+        padding-inline: 24px;
+      }
+    }
+
+    /* MOBILE / TABLET NAV – show hamburger below 1100px */
+    @media (max-width: 1030px) {
+      header {
+        padding: 10px 16px;
+      }
+
+      .navbar-custom {
+        gap: 10px;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -260px;
+        height: calc(100vh - 70px);
+        width: 260px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        background: var(--dark);
+        padding: 20px 18px 24px;
+        border-radius: 16px 0 0 16px;
+        box-shadow: -12px 0 30px rgba(0, 0, 0, 0.85);
+        z-index: 110;
+        gap: 12px;
+        transition: right 0.25s ease;
+        border: 1px solid var(--light);
+        overflow-y: auto;
+      }
+
+      .nav-menu.nav-open {
+        right: 0;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-link-custom {
+        width: 100%;
+        padding: 6px 0;
+      }
+
+      .nav-item.dropdown>.dropdown-menu-custom {
+        position: static;
+        margin-top: 4px;
+        background: var(--dark);
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        padding: 4px 8px 6px;
+        border-radius: 8px;
+        display: none;
+      }
+
+      .nav-item.dropdown.open>.dropdown-menu-custom {
+        display: block;
+      }
+
+      .nav-item.dropdown>.dropdown-menu-custom li a {
+        padding: 6px 8px;
+      }
+
+      .nav-actions {
+        gap: 10px;
+      }
+
+      .btn-register {
+        padding-inline: 14px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 30px;
+      }
+
+      .footer-bottom {
+        text-align: center;
+      }
+    }
+
+
+    @media (max-width: 576px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Push footer */
+    main {
+      padding-top: 90px;
+      min-height: 60vh;
+    }
+
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    li {
+      font-family: "Proxima Nova";
+      color: var(--dark);
+    }
+
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode h4,
+    body.dark-mode h5,
+    body.dark-mode h6,
+    body.dark-mode p,
+    body.dark-mode span,
+    body.dark-mode li {
+      color: var(--light);
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+
+    .section-gap-50 {
+      padding: 30px;
+    }
+
+    .service-details-page {
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .service-breadcrumb {
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.8;
+    }
+
+    .service-breadcrumb span {
+      font-size: 16px;
+    }
+
+    .service-title {
+      margin-bottom: 24px;
+    }
+
+    .service-main-card {
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      padding: 18px 18px 22px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .service-main-image {
+      width: 100%;
+      height: 260px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .service-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease;
+    }
+
+    .service-main-card:hover .service-main-image img {
+      transform: scale(1.07);
+    }
+
+    .service-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .service-progress-row span {
+      font-size: 16px;
+    }
+
+    .service-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .service-progress-bar-fill {
+      height: 100%;
+      width: 70%;
+      border-radius: inherit;
+      background-color: var(--primary);
+    }
+
+    .service-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .service-progress-meta span {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .donation-form-wrapper {
+      background-color: var(--light);
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 16px 16px 18px;
+    }
+
+    .donation-form-wrapper h3 {
+      margin-bottom: 4px;
+    }
+
+    .donation-form-wrapper p {
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .donation-amount-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .donation-amount-buttons button {
+      min-width: 54px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background-color: var(--light);
+      padding: 6px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      font-size: 16px;
+      font-family: "Proxima Nova";
+    }
+
+    .donation-amount-buttons button.active-amount {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--dark);
+    }
+
+    .donation-amount-buttons button:hover {
+      transform: translateY(-1px);
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--dark);
+    }
+
+    .donation-amount-custom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .donation-amount-custom input[type="number"] {
+      flex: 0 0 160px;
+      max-width: 200px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      font-size: 16px;
+    }
+
+    .btn-custom-amount {
+      border-radius: 999px;
+      border: 1px solid var(--dark);
+      background-color: var(--dark);
+      color: var(--light);
+      padding: 6px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-custom-amount:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.95);
+      box-shadow: 0 9px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .payment-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .payment-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .payment-options input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .form-control-custom {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      font-size: 16px;
+      background-color: var(--light);
+      font-family: "Proxima Nova";
+    }
+
+    .donation-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .donation-total-row span {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .btn-donate-main {
+      border-radius: 999px;
+      border: none;
+      padding: 10px 24px;
+      background-color: var(--primary);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      font-family: "Proxima Nova";
+    }
+
+    .btn-donate-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .service-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .sidebar-card {
+      background-color: var(--light);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-card h3 {
+      margin-bottom: 16px;
+    }
+
+    .sidebar-category-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .sidebar-category-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-category-list span {
+      font-size: 16px;
+    }
+
+    .sidebar-checkbox {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    .sidebar-checkbox input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .btn-sidebar-donate {
+      margin-top: 16px;
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 20px;
+      background-color: var(--primary);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      font-family: "Proxima Nova";
+    }
+
+    .btn-sidebar-donate:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .urgent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .urgent-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .urgent-thumb {
+      width: 74px;
+      height: 64px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .urgent-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .urgent-text h4 {
+      margin-bottom: 2px;
+    }
+
+    .urgent-text span {
+      font-size: 16px;
+      opacity: 0.85;
+    }
+
+    .sidebar-list-simple li {
+      padding: 4px 0;
+      font-size: 16px;
+    }
+
+    .service-content {
+      margin-top: 50px;
+    }
+
+    .service-text-block+.service-text-block {
+      margin-top: 50px;
+    }
+
+    .service-text-block h3 {
+      margin-bottom: 8px;
+    }
+
+    .service-text-block p {
+      margin-bottom: 6px;
+      opacity: 0.95;
+    }
+
+    .service-secondary-image {
+      width: 100%;
+      height: 240px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .service-secondary-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease;
+    }
+
+    .service-secondary-image:hover img {
+      transform: scale(1.07);
+    }
+
+    body.dark-mode .service-main-card,
+    body.dark-mode .sidebar-card {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    body.dark-mode .service-progress-bar {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.dark-mode .impact-mini-card p {
+      color: var(--dark);
+    }
+
+    body.dark-mode .impact-mini-card h4 {
+      color: var(--dark);
+    }
+
+    body.dark-mode .donation-form-wrapper {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.dark-mode .form-control-custom {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--light);
+    }
+
+    body.dark-mode .donation-amount-buttons button {
+      background-color: var(--dark);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--light);
+    }
+
+    body.dark-mode .donation-amount-buttons button.active-amount {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--dark);
+    }
+
+    body.dark-mode .sidebar-category-list li {
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 992px) {
+      .service-main-image {
+        height: 230px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .service-details-page::before {
+        right: -80px;
+        top: 120px;
+        width: 320px;
+        height: 320px;
+      }
+
+      .service-progress-row,
+      .service-progress-meta,
+      .donation-total-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .donation-total-row {
+        align-items: center;
+      }
+
+      .btn-donate-main {
+        width: 100%;
+      }
+
+      .service-sidebar {
+        margin-top: 50px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .service-main-image {
+        height: 220px;
+      }
+
+      .service-secondary-image {
+        height: 210px;
+      }
+    }
+
+
+    .impact-cards-row {
+      margin-top: 24px;
+    }
+
+    .impact-mini-card {
+      background-color: var(--light);
+      border-radius: 18px;
+      border: 2px solid var(--primary);
+      padding: 18px 18px 20px;
+      height: 100%;
+    }
+
+    .impact-mini-card h4 {
+      margin-bottom: 6px;
+    }
+
+    .impact-mini-card p {
+      margin-bottom: 4px;
+      opacity: 0.95;
+    }
+
+    .impact-bullet-list {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+
+    .impact-bullet-list li {
+      list-style: disc;
+      margin-bottom: 4px;
+    }
+
+    .form-label-custom {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* only helper for showing bootstrap error text */
+    .invalid-feedback {
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav-overlay"></div>
+
+  <header>
+    <nav class="navbar-custom">
+      <div class="brand">
+        <img src="images/colored-logo[1].png" alt="Compass Housing Society Logo">
+        <span>Luxury<br>Real Estate</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Home</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="index.html">Main Homepage</a></li>
+            <li><a href="Home2.html">Luxury Homes</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Services List</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="services.html">Services Page</a></li>
+            <li><a href="servicedetails.html">Services Details Page</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom dropdown-toggle-custom">Blog Design</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="Blog.html">Blog Page</a></li>
+            <li><a href="blogdetails.html">Blog Details Page</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="aboutus.html" class="nav-link-custom">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="contactus.html" class="nav-link-custom">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="maintanancepage.html" class="nav-link-custom">Page</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="mode-toggle" type="button" aria-label="Toggle dark / light mode">
+          <span class="mode-icon">🌙</span>
+        </button>
+        <a href="register.html">
+          <button class="btn-register btn-animated" type="button">Register</button>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="service-details-page section-gap-50">
+      <div class="container">
+        <p class="service-breadcrumb">
+          <span>Home</span> &gt; <span>Services</span>
+        </p>
+        <h1 class="service-title" style=" color: var(--primary);">Integrated Water & Utility Planning</h1>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <article class="service-main-card">
+
+              <div class="service-main-image">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=80"
+                  alt="Modern water and utility infrastructure in a township">
+              </div>
+
+              <div class="service-progress-row">
+                <div>
+                  <span>Planned Budget: ₹1,20,00,000</span>
+                </div>
+                <div class="text-end">
+                  <span>Allocated: ₹84,00,000</span><br>
+                  <span>Active Townships: 14</span>
+                </div>
+              </div>
+
+              <div class="service-progress-bar">
+                <div class="service-progress-bar-fill"></div>
+              </div>
+
+              <div class="service-progress-meta">
+                <span>70% implementation across live projects</span>
+                <span>Phase-III execution in next 18 weeks</span>
+              </div>
+
+              <div class="donation-form-wrapper">
+                <h3>Plan Your Project Budget</h3>
+                <p>
+                  Choose a preferred budget slab or enter an exact value to estimate the investment required
+                  for water and utility planning in your next real estate project.
+                </p>
+
+                <h4>Project & Contact Information</h4>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="firstName" class="form-label-custom">First Name*</label>
+                    <input type="text" class="form-control-custom" id="first-name" placeholder="First Name">
+                    <div class="invalid-feedback">Only letters allowed (no spaces)</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="Last Name" class="form-label-custom">Last Name*</label>
+                    <input type="text" class="form-control-custom" id="last-name" placeholder="Last Name">
+                    <div class="invalid-feedback">Only letters allowed (no spaces)</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="Email Adress" class="form-label-custom">Email Adress*</label>
+                    <input type="email" class="form-control-custom" id="email" placeholder="Email Address">
+                    <div class="invalid-feedback">Enter a valid email address</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="Phone Number" class="form-label-custom">Phone Number*</label>
+                    <input type="tel" class="form-control-custom" id="phone" placeholder="Phone Number"
+                      inputmode="numeric" maxlength="10" pattern="[1-9][0-9]{9}">
+
+
+                    <div class="invalid-feedback">Enter a valid 10-digit mobile number</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="Project City / Location" class="form-label-custom">Project City / Location*</label>
+                    <input type="text" class="form-control-custom" id="city" placeholder="Project City / Location">
+                    <div class="invalid-feedback">This field is required</div>
+                  </div>
+                </div>
+                <div id="successMessage" style="
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#28a745;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:14px;
+    font-size:22px;
+    font-weight:700;
+    z-index:9999;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    text-align:center;
+  ">
+                  ✅ Successfully Sent!
+                </div>
+
+                <div class="donation-total-row">
+                  <p>Estimated Budget: <span id="donation-total">₹1,00,00,000</span></p>
+                  <button type="button" class="btn-donate-main" id="donate-now-btn">
+                    Submit Service Enquiry
+                  </button>
+                </div>
+
+              </div>
+            </article>
+            <section class="service-content">
+              <div class="service-text-block">
+                <h2>End-to-End Water & Utility Strategy</h2>
+                <p>
+                  The Integrated Water & Utility Planning service from Compass Housing is designed specifically
+                  for real estate projects that demand reliable, long-term infrastructure. Our team studies land
+                  profiles, surrounding catchments and expected density to design efficient water networks,
+                  storage solutions and distribution grids.
+                </p>
+                <p>
+                  For each township, we optimise overhead tanks, underground sumps, pipeline routing and pressure
+                  zones so that every home experiences consistent water supply without overloading the system.
+                  All layouts are planned keeping future phases and expansion in mind to protect your long-term ROI.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-lg-4">
+            <aside class="service-sidebar">
+              <div class="sidebar-card">
+                <h3>Service Categories</h3>
+                <ul class="sidebar-category-list">
+                  <li>
+                    <span>Water & Utilities</span>
+                    <span>06</span>
+                  </li>
+                  <li>
+                    <span>Gated Communities</span>
+                    <span>10</span>
+                  </li>
+                  <li>
+                    <span>High-Rise Planning</span>
+                    <span>08</span>
+                  </li>
+                  <li>
+                    <span>Township Development</span>
+                    <span>11</span>
+                  </li>
+                  <li>
+                    <span>Green Building</span>
+                    <span>05</span>
+                  </li>
+                </ul>
+
+                <div class="sidebar-checkbox">
+                  <!-- <input type="checkbox" id="subscribe-updates"> -->
+                  <label for="subscribe-updates"><span>Subscribe for project updates</span></label>
+                </div>
+
+                <button type="button" class="btn-sidebar-donate"> Service Brochure</button>
+              </div>
+
+              <div class="sidebar-card">
+                <h3>Priority Upgrades</h3>
+                <div class="urgent-list">
+                  <div class="urgent-item">
+                    <div class="urgent-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=400&q=80"
+                        alt="Sewer and drainage service">
+                    </div>
+                    <div class="urgent-text">
+                      <h4>Storm Water Network</h4>
+                      <span>Ideal for plotted townships</span>
+                    </div>
+                  </div>
+
+                  <div class="urgent-item">
+                    <div class="urgent-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=400&q=80"
+                        alt="High rise utility planning">
+                    </div>
+                    <div class="urgent-text">
+                      <h4>High-Rise STP Design</h4>
+                      <span>For multi-tower projects</span>
+                    </div>
+                  </div>
+
+                  <div class="urgent-item">
+                    <div class="urgent-thumb">
+                      <img
+                        src="https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&w=400&q=80"
+                        alt="Sustainable real estate utilities">
+                    </div>
+                    <div class="urgent-text">
+                      <h4>Recycled Water Loop</h4>
+                      <span>Landscape & flushing use</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidebar-card">
+                <h3>Why Developers Choose This Service</h3>
+                <ul class="sidebar-list-simple">
+                  <li>Reduces post-handover complaints on water pressure and supply.</li>
+                  <li>Improves project positioning in brochures and RERA filings.</li>
+                  <li>Supports premium pricing for integrated townships.</li>
+                  <li>Builds a reputation for reliable, future-ready communities.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donation-impact-section section-gap-50">
+      <div class="container">
+        <div class="row align-items-start g-4">
+          <div class="col-lg-5">
+            <h2 style="white-space: nowrap;">How Integrated Utilities Grow Asset Value</h2>
+            <p>
+              Robust water and utility planning is one of the most important differentiators in today’s real estate
+              market. Buyers actively look for communities that have stable water supply, clear maintenance structures
+              and future-ready infrastructure.
+            </p>
+            <ul class="impact-bullet-list">
+              <li>Reduces unplanned maintenance costs for both developers and associations.</li>
+              <li>Builds confidence with banks and housing finance institutions during approvals.</li>
+              <li>Makes your brochure, website and site visits much more compelling for end users.</li>
+              <li>Supports long-term sustainability goals with smart metering and reuse systems.</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <div class="row impact-cards-row g-4">
+              <div class="col-md-4">
+                <div class="impact-mini-card">
+                  <h4>Design</h4>
+                  <p>
+                    Network layouts designed by experienced engineers with on-ground real estate exposure,
+                    aligning utilities with your master plan.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="impact-mini-card">
+                  <h4>Execution</h4>
+                  <p>
+                    Coordination with contractors, vendors and site engineers to ensure that drawings
+                    are implemented exactly on field.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="impact-mini-card">
+                  <h4>Handover</h4>
+                  <p>
+                    Structured documentation, O&amp;M manuals and training sessions for facility managers
+                    and association representatives.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="row footer-grid g-4">
+          <div class="col-md-4">
+            <div class="footer-brand-title">
+              <span class="icon">🏠</span>
+              <h4 class="footer-column-title">Compass Housing</h4>
+            </div>
+            <p class="footer-text">
+              Compass Housing Society develops well-planned communities with thoughtful architecture,
+              essential amenities and generous open spaces, creating lasting value for residents and investors.
+            </p>
+            <p class="footer-contact-line">
+              <span class="footer-label">Phone:</span> +91-98765-43210
+            </p>
+            <p class="footer-contact-line">
+              <span class="footer-label">Address:</span> Compass Square, Financial District<br>
+              Your City, Country 500001
+            </p>
+
+            <div class="footer-socials">
+              <span class="footer-social">f</span>
+              <span class="footer-social">x</span>
+              <span class="footer-social">in</span>
+            </div>
+          </div>
+
+          <div class="col-md-2 col-sm-6">
+            <h4 class="footer-column-title">Company</h4>
+            <ul class="footer-links">
+              <li><a href="#">About Compass</a></li>
+              <li><a href="#">Leadership Team</a></li>
+              <li><a href="#">Quality Standards</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-2 col-sm-6">
+            <h4 class="footer-column-title">Buyer Desk</h4>
+            <ul class="footer-links">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Home Loan Partners</a></li>
+              <li><a href="#">Site Visit Booking</a></li>
+              <li><a href="#">Legal &amp; RERA</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h4 class="footer-column-title">Project Snapshots</h4>
+            <div class="footer-causes-grid">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNG5nNLSmMON82KTP72Ri6WREo9apamINs9JE9M4cERa_V_UdDfu2ZOubVQVVLbPFxLEM&usqp=CAU"
+                alt="Premium gated community entrance">
+              <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=400&q=80"
+                alt="Luxury apartment living room">
+              <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=400&q=80"
+                alt="Villa with landscaped garden">
+              <img
+                src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                alt="Real-estate investment concept">
+              <img
+                src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                alt="Property value balance">
+              <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=400&q=80"
+                alt="Modern apartment lobby">
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © Copyright Compass Housing Society 2024. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const body = document.body;
+      const modeToggle = document.querySelector(".mode-toggle");
+      const modeIcon = document.querySelector(".mode-icon");
+      const storedTheme = localStorage.getItem("compass-theme");
+
+      if (storedTheme === "dark") {
+        body.classList.add("dark-mode");
+        if (modeIcon) modeIcon.textContent = "☀️";
+      } else {
+        if (modeIcon) modeIcon.textContent = "🌙";
+      }
+
+      if (modeToggle) {
+        modeToggle.addEventListener("click", function () {
+          const isDark = body.classList.toggle("dark-mode");
+          if (modeIcon) modeIcon.textContent = isDark ? "☀️" : "🌙";
+          localStorage.setItem("compass-theme", isDark ? "dark" : "light");
+        });
+      }
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navMenu = document.querySelector(".nav-menu");
+      const overlay = document.querySelector(".nav-overlay");
+
+      function closeMenu() {
+        if (navMenu) navMenu.classList.remove("nav-open");
+        if (overlay) overlay.classList.remove("active");
+      }
+
+      if (menuToggle && navMenu && overlay) {
+        menuToggle.addEventListener("click", function () {
+          navMenu.classList.toggle("nav-open");
+          overlay.classList.toggle("active");
+        });
+
+        overlay.addEventListener("click", closeMenu);
+      }
+
+      const dropdownItems = document.querySelectorAll(".nav-item.dropdown > .nav-link-custom");
+
+      dropdownItems.forEach(link => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const parent = this.parentElement;
+
+          // Close any other open dropdowns
+          document.querySelectorAll(".nav-item.dropdown.open").forEach(item => {
+            if (item !== parent) {
+              item.classList.remove("open");
+            }
+          });
+
+          // Toggle only the clicked one
+          parent.classList.toggle("open");
+        });
+      });
+
+
+      const normalLinks = document.querySelectorAll(".nav-item:not(.dropdown) .nav-link-custom, .nav-item:not(.dropdown) a");
+
+      normalLinks.forEach(l => {
+        l.addEventListener("click", function () {
+          if (window.innerWidth <= 1030) {
+            closeMenu();
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1030) {
+          closeMenu();
+        }
+      });
+
+
+      function allowOnlyLettersAndSpaces(input) {
+        if (!input) return;
+        input.addEventListener("input", function () {
+          this.value = this.value.replace(/[^A-Za-z\s]/g, "");
+        });
+      }
+
+      function allowOnlyDigits(input) {
+        if (!input) return;
+        input.addEventListener("input", function () {
+          this.value = this.value.replace(/\D/g, "");
+        });
+      }
+
+      const firstNameInput = document.getElementById("first-name");
+      const lastNameInput = document.getElementById("last-name");
+      const cityInput = document.getElementById("city");
+      const phoneInput = document.getElementById("phone");
+      const customAmountInput = document.getElementById("custom-amount-input");
+
+      allowOnlyLettersAndSpaces(firstNameInput);
+      allowOnlyLettersAndSpaces(lastNameInput);
+      allowOnlyLettersAndSpaces(cityInput);
+
+      allowOnlyDigits(phoneInput);
+      allowOnlyDigits(customAmountInput);
+
+      let currentAmount = 10000000;
+
+      const amountButtons = document.querySelectorAll(".donation-amount-buttons button");
+      const updateAmountBtn = document.querySelector(".btn-custom-amount");
+      const donationTotalSpan = document.getElementById("donation-total");
+      const donateNowBtn = document.getElementById("donate-now-btn");
+
+      function formatCurrency(value) {
+        try {
+          return "₹" + value.toLocaleString("en-IN");
+        } catch (e) {
+          return "₹" + value;
+        }
+      }
+
+      function setAmount(value) {
+        currentAmount = value;
+        donationTotalSpan.textContent = formatCurrency(value);
+      }
+
+      setAmount(currentAmount);
+
+      amountButtons.forEach(btn => {
+        btn.addEventListener("click", function () {
+          amountButtons.forEach(b => b.classList.remove("active-amount"));
+          this.classList.add("active-amount");
+
+          const text = this.textContent;
+          const numeric = parseInt(text.replace(/[^\d]/g, ""), 10) || 0;
+          if (numeric > 0) {
+            setAmount(numeric);
+            if (customAmountInput) customAmountInput.value = numeric;
+          }
+        });
+      });
+
+      if (updateAmountBtn && customAmountInput) {
+        updateAmountBtn.addEventListener("click", function () {
+          const val = parseInt(customAmountInput.value.replace(/[^\d]/g, ""), 10) || 0;
+          if (val > 0) {
+            amountButtons.forEach(b => b.classList.remove("active-amount"));
+            setAmount(val);
+          }
+        });
+      }
+
+
+    });
+  </script>
+  <script>
+    const phoneInput = document.getElementById("phone");
+
+    phoneInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "");
+
+      if (/^[0-5]/.test(this.value)) {
+        this.value = this.value.replace(/^[0-5]+/, "");
+      }
+
+      if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10);
+      }
+    });
+  </script>
+
+
+  <script>
+    document.getElementById("donate-now-btn").addEventListener("click", function () {
+
+      const nameRegex = /^[A-Za-z]+$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^[6-9][0-9]{9}$/;
+
+
+      const firstName = document.getElementById("first-name");
+      const lastName = document.getElementById("last-name");
+      const email = document.getElementById("email");
+      const phone = document.getElementById("phone");
+      const city = document.getElementById("city");
+
+      let isValid = true;
+
+      const fields = [
+        { el: firstName, valid: nameRegex.test(firstName.value.trim()) },
+        { el: lastName, valid: nameRegex.test(lastName.value.trim()) },
+        { el: email, valid: emailRegex.test(email.value.trim()) },
+        { el: phone, valid: phoneRegex.test(phone.value.trim()) },
+        { el: city, valid: city.value.trim() !== "" }
+      ];
+
+      fields.forEach(f => {
+        if (!f.valid) {
+          f.el.classList.add("is-invalid");
+          isValid = false;
+        } else {
+          f.el.classList.remove("is-invalid");
+        }
+      });
+
+      // ✅ SUCCESS MESSAGE
+      if (isValid) {
+        const successBox = document.getElementById("successMessage");
+        successBox.style.display = "block";
+
+        setTimeout(() => {
+          successBox.style.display = "none";
+
+          // Optional: clear form
+          firstName.value = "";
+          lastName.value = "";
+          email.value = "";
+          phone.value = "";
+          city.value = "";
+        }, 2000);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

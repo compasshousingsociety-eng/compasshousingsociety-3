@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Compass Housing - Simple Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #FF933A;
+            --light: #FFFFFF;
+            --dark: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "Proxima Nova";
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            background-image: url("images/transparent-logo-1.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 570px auto;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 36px;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 24px;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        h4,
+        h5,
+        h6 {
+            font-size: 20px;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        p,
+        li,
+        span {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* ================= NAVBAR ================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: var(--primary);
+            padding: 12px 40px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+        }
+
+        .navbar-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: var(--dark);
+        }
+
+        .brand img {
+            width: 58px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0;
+            border: none;
+            opacity: 0.97;
+            background: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex: 1;
+            justify-content: center;
+            flex-wrap: nowrap;
+            /* keep in one line on desktop */
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link-custom {
+            color: var(--light);
+            padding: 4px 0;
+            opacity: 0.9;
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+            transition: color 0.25s ease, opacity 0.25s ease;
+        }
+
+        .heading-text h4 {
+            color: var(--primary);
+        }
+
+        .nav-link-custom::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background-color: var(--light);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+        .dropdown-toggle-custom::after {
+            content: " ▾";
+            position: static;
+            width: auto;
+            height: auto;
+            background: none;
+            margin-left: 4px;
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            left: 0;
+            top: calc(100% + 6px);
+            background-color: var(--dark);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            min-width: 190px;
+            display: none;
+            padding: 6px 0;
+            z-index: 120;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .dropdown-menu-custom li a {
+            display: block;
+            padding: 8px 18px;
+            color: var(--light);
+            white-space: nowrap;
+            opacity: 0.9;
+            transition: background-color 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+        }
+
+        .dropdown-menu-custom li a:hover {
+            background-color: rgba(255, 147, 58, 0.25);
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .nav-item.dropdown.open>.dropdown-menu-custom {
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+        }
+
+        .btn-animated {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .btn-animated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+            filter: brightness(0.96);
+        }
+
+        .btn-register {
+            background: var(--dark);
+            color: var(--light);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-weight: 300;
+            cursor: pointer;
+            white-space: nowrap;
+            padding-inline: 10px;
+        }
+
+        .mode-toggle {
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 999px;
+            padding: 3px 6px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+            color: var(--light);
+            background: transparent;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--light);
+            background: transparent;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--light);
+
+            /* border-radius: 999px; */
+            padding: 4px 10px;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        main {
+            padding-top: 100px;
+            min-height: 60vh;
+        }
+
+        .page-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px 60px;
+        }
+
+        .section-spacing {
+            padding: 30px;
+        }
+
+        .simple-hero {
+            text-align: center;
+        }
+
+        .simple-hero h2 {
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .simple-hero p {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* ================= IMAGE STRIP (3 small images) ================= */
+        .image-strip-wrapper {
+            margin-top: 24px;
+        }
+
+        .image-strip {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .image-card {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+            width: 280px;
+            border-radius: 14px;
+            background-color: var(--dark);
+            color: var(--light);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-card-body {
+            padding: 10px 14px 12px;
+        }
+
+        .image-card-body h4 {
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .image-card-body p {
+            margin-bottom: 0;
+        }
+
+        /* ================= CTA BUTTON ================= */
+        .cta-section {
+            text-align: center;
+        }
+
+        .cta-text {
+            max-width: 520px;
+            margin: 0 auto 20px;
+        }
+
+        .next-page-btn {
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 999px;
+            border: none;
+            font-weight: 700;
+            padding: 12px 30px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+
+
+        /* ================= FOOTER ================= */
+        .site-footer {
+            background: var(--primary);
+            color: var(--light);
+            padding: 50px 0 18px;
+            font-size: 14px;
+            border-top: none;
+            margin-top: 60px;
+        }
+
+        .footer-brand-title {
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            /* text-transform: uppercase; */
+            color: var(--dark);
+        }
+
+        .footer-brand-title span.icon {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            color: var(--light);
+            margin-bottom: 10px;
+            max-width: 260px;
+        }
+
+        .footer-label {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .footer-contact-line {
+            margin-bottom: 4px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .footer-social {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .footer-social:hover {
+            transform: translateY(-3px);
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        .footer-column-title {
+            font-weight: 800;
+            margin-bottom: 10px;
+            /* font-size: 16px; */
+            color: var(--dark);
+        }
+
+        .footer-links li {
+            margin-bottom: 4px;
+            color: var(--light);
+            transition: color 0.25s ease;
+        }
+
+        .footer-links li a {
+            color: inherit;
+        }
+
+        .footer-links li a:hover {
+            color: var(--dark);
+        }
+
+        .footer-causes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .footer-causes-grid img {
+            width: 100%;
+            height: 55px;
+            border-radius: 8px;
+            object-fit: cover;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .footer-causes-grid img:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-bottom {
+            margin-top: 26px;
+            text-align: right;
+            color: var(--light);
+            font-size: 18px;
+        }
+
+        /* =============== DARK MODE =============== */
+        body.dark-mode {
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        body.dark-mode::before {
+            opacity: 0.08;
+        }
+
+        body.dark-mode header,
+        body.dark-mode .site-footer {
+            background-color: var(--dark);
+        }
+
+        body.dark-mode .brand {
+            color: var(--light);
+        }
+
+        body.dark-mode .nav-link-custom {
+            color: var(--light);
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3,
+        body.dark-mode h4,
+        body.dark-mode h5,
+        body.dark-mode h6,
+        body.dark-mode p,
+        body.dark-mode li,
+        body.dark-mode span {
+            color: var(--light);
+        }
+
+        body.dark-mode .simple-hero h2 {
+            color: var(--primary);
+        }
+
+        body.dark-mode .image-card {
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        body.dark-mode .footer-column-title {
+            color: var(--light);
+        }
+
+        body.dark-mode .footer-text,
+        body.dark-mode .footer-links li,
+        body.dark-mode .footer-bottom {
+            color: rgba(255, 255, 255, 0.87);
+        }
+
+        body.dark-mode .footer-brand-title {
+            color: var(--light);
+        }
+
+        body.dark-mode .btn-register {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        body.dark-mode .mode-toggle {
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-mode .footer-causes-grid img {
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 1);
+        }
+
+        body.dark-mode .next-page-btn {
+            border: 2px solid var(--primary);
+        }
+
+        body.dark-mode .footer-social:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        body.dark-mode .nav-link-custom:hover {
+            color: var(--primary);
+        }
+
+        body.dark-mode .footer-links li a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 1200px) {
+            header {
+                padding-inline: 24px;
+            }
+        }
+
+        @media (max-width: 1030px) {
+            header {
+                padding: 10px 16px;
+            }
+
+            .navbar-custom {
+                gap: 10px;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -280px;
+                height: calc(100vh - 70px);
+                width: 260px;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                background: var(--dark);
+                padding: 18px 18px 24px;
+                border-radius: 16px 0 0 16px;
+                box-shadow: -12px 0 30px rgba(0, 0, 0, 0.85);
+                z-index: 110;
+                gap: 12px;
+                transition: right 0.25s ease;
+                border: 1px solid rgba(255, 255, 255, 0.6);
+                overflow-y: auto;
+            }
+
+            .nav-menu.nav-open {
+                right: 0;
+                padding-top: 20px;
+            }
+
+            .nav-item {
+                width: 100%;
+            }
+
+            .nav-link-custom {
+                width: 100%;
+                padding: 6px 0;
+            }
+
+            .nav-item.dropdown>.dropdown-menu-custom {
+                position: static;
+                margin-top: 4px;
+                background: var(--dark);
+                border: none;
+                box-shadow: none;
+                width: 100%;
+                padding: 4px 8px 6px;
+                border-radius: 8px;
+                display: none;
+            }
+
+            .nav-item.dropdown.open>.dropdown-menu-custom {
+                display: block;
+            }
+
+            .nav-item.dropdown>.dropdown-menu-custom li a {
+                padding: 6px 8px;
+            }
+
+            .nav-actions {
+                gap: 10px;
+            }
+
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 30px;
+            }
+
+            .footer-bottom {
+                text-align: center;
+            }
+
+            .image-strip {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-inner {
+                padding-inline: 16px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-overlay"></div>
+
+    <header>
+        <nav class="navbar-custom">
+            <div class="brand">
+                <img src="images/colored-logo[1].png" alt="Compass Housing Society Logo">
+                <span>Luxury<br>Real Estate</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item dropdown">
+                    <span class="nav-link-custom dropdown-toggle-custom">Home</span>
+                    <ul class="dropdown-menu-custom">
+                        <li><a href="index.html">Main Homepage</a></li>
+                        <li><a href="Home2.html">Luxury Homes</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <span class="nav-link-custom dropdown-toggle-custom">Services List</span>
+                    <ul class="dropdown-menu-custom">
+                        <li><a href="services.html">Services Page</a></li>
+                        <li><a href="servicedetails.html">Services Details Page</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <span class="nav-link-custom dropdown-toggle-custom">Blog Design</span>
+                    <ul class="dropdown-menu-custom">
+                        <li><a href="Blog.html">Blog Page</a></li>
+                        <li><a href="blogdetails.html">Blog Details Page</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="aboutus.html" class="nav-link-custom">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contactus.html" class="nav-link-custom">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="maintanancepage.html" class="nav-link-custom">Page</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="mode-toggle" type="button" aria-label="Toggle dark / light mode">
+                    <span class="mode-icon">🌙</span>
+                </button>
+                <a href="register.html">
+                    <button class="btn-register btn-animated" type="button">Register</button>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Toggle menu">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-inner">
+
+            <section class="section-spacing simple-hero">
+                <h2>Discover Compass Signature Residences</h2>
+                <p>
+                    Explore a quick snapshot of our premium residential towers. These compact visuals give you
+                    a feel of the architecture, landscape and lifestyle we create for modern home buyers.
+                </p>
+            </section>
+
+            <section>
+                <div class="image-strip-wrapper">
+                    <div class="image-strip">
+                        <article class="image-card">
+                            <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=600&q=80"
+                                alt="Compass tower elevation">
+                            <div class="image-card-body">
+                                <h4>Skyline Towers</h4>
+                                <p>Modern elevations with clean lines and warm lighting.</p>
+                            </div>
+                        </article>
+
+                        <article class="image-card">
+                            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=600&q=80"
+                                alt="Community clubhouse night view">
+                            <div class="image-card-body">
+                                <h4>Clubhouse Views</h4>
+                                <p>Elegant clubhouses designed for everyday leisure and celebrations.</p>
+                            </div>
+                        </article>
+
+                        <article class="image-card">
+                            <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=600&q=80"
+                                alt="Apartment living room interior">
+                            <div class="image-card-body">
+                                <h4>Smart Interiors</h4>
+                                <p>Compact, well-lit homes that optimise usable space and comfort.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <p class="cta-text" style="margin-top:30px;">
+                    Ready to explore the full project experience, amenities, and floor plans?
+                    Move to the next page to dive deeper into Compass Housing Society communities.
+                </p>
+                <a href="errorpage.html">
+                    <button type="button" class="next-page-btn">
+                        Click More
+                    </button>
+                </a>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="row footer-grid g-4">
+                    <div class="col-md-4">
+                        <div class="footer-brand-title">
+                            <span class="icon">🏠</span>
+                            <h4 class="footer-column-title">Compass Housing</h4>
+                        </div>
+                        <p class="footer-text">
+                            Compass Housing Society creates master-planned communities that bring together architecture,
+                            amenities and open spaces to deliver lasting value for home buyers and investors.
+                        </p>
+                        <p class="footer-contact-line">
+                            <span class="footer-label" style="color: var(--light);">Phone:</span> +91-98765-43210
+                        </p>
+                        <p class="footer-contact-line">
+                            <span class="footer-label" style="color: var(--light);">Address:</span> Compass Square,
+                            Financial District<br>
+                            Your City, Country 500001
+                        </p>
+                        <div class="footer-socials">
+                            <span class="footer-social">f</span>
+                            <span class="footer-social">x</span>
+                            <span class="footer-social">in</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <h4 class="footer-column-title">Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">About Compass</a></li>
+                            <li><a href="#">Leadership Team</a></li>
+                            <li><a href="#">Quality Standards</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <h4 class="footer-column-title">Buyer Desk</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Home Loan Partners</a></li>
+                            <li><a href="#">Site Visit Booking</a></li>
+                            <li><a href="#">Legal &amp; RERA</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h4 class="footer-column-title">Project Snapshots</h4>
+                        <div class="footer-causes-grid">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNG5nNLSmMON82KTP72Ri6WREo9apamINs9JE9M4cERa_V_UdDfu2ZOubVQVVLbPFxLEM&usqp=CAU"
+                                alt="Project 1">
+                            <img src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=400&q=80"
+                                alt="Project 2">
+                            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=400&q=80"
+                                alt="Project 3">
+                            <img src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                                alt="Project 4">
+                            <img src="https://www.shutterstock.com/image-photo/house-model-balance-equilibrium-concept-260nw-1822553567.jpg"
+                                alt="Project 5">
+                            <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?auto=format&fit=crop&w=400&q=80"
+                                alt="Project 6">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    © Copyright Compass Housing Society 2024. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT: DARK MODE + NAV DROPDOWN + MOBILE MENU -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const body = document.body;
+            const modeToggle = document.querySelector(".mode-toggle");
+            const modeIcon = document.querySelector(".mode-icon");
+            const storedTheme = localStorage.getItem("compass-theme");
+
+            if (storedTheme === "dark") {
+                body.classList.add("dark-mode");
+                if (modeIcon) modeIcon.textContent = "☀️";
+            } else {
+                if (modeIcon) modeIcon.textContent = "🌙";
+            }
+
+            if (modeToggle) {
+                modeToggle.addEventListener("click", function () {
+                    const isDark = body.classList.toggle("dark-mode");
+                    if (modeIcon) modeIcon.textContent = isDark ? "☀️" : "🌙";
+                    localStorage.setItem("compass-theme", isDark ? "dark" : "light");
+                });
+            }
+
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navMenu = document.querySelector(".nav-menu");
+            const overlay = document.querySelector(".nav-overlay");
+
+            function closeMenu() {
+                if (navMenu) navMenu.classList.remove("nav-open");
+                if (overlay) overlay.classList.remove("active");
+            }
+
+            if (menuToggle && navMenu && overlay) {
+                menuToggle.addEventListener("click", function () {
+                    navMenu.classList.toggle("nav-open");
+                    overlay.classList.toggle("active");
+                });
+
+                overlay.addEventListener("click", closeMenu);
+            }
+
+            const dropdownItems = document.querySelectorAll(".nav-item.dropdown > .nav-link-custom");
+            dropdownItems.forEach(link => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle("open");
+                });
+            });
+
+            const normalLinks = document.querySelectorAll(".nav-item:not(.dropdown) .nav-link-custom, .nav-item:not(.dropdown) a");
+            normalLinks.forEach(l => {
+                l.addEventListener("click", function () {
+                    if (window.innerWidth <= 1030) {
+                        closeMenu();
+                    }
+                });
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 1030) {
+                    closeMenu();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
